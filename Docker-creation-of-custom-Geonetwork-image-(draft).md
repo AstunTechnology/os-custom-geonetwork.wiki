@@ -5,7 +5,7 @@ Prerequisites:
 * maven
 * a registry on ECR
 
-Clone https://github.com/AstunTechnology/custom-geonetwork and check out the os-310x branch:
+Clone https://github.com/AstunTechnology/custom-geonetwork and check out the **os-310x** branch:
 
 `git clone https://github.com/AstunTechnology/custom-geonetwork.git && git checkout os-310x`
 
@@ -16,7 +16,7 @@ cd custom-geonetwork
 sudo mvn clean install -DskipTests -Pes
 ```
 
-Copy war file to os-custom-geonetwork/docker (and change to that directory):
+Copy war file to `os-custom-geonetwork/docker` (and change to that directory):
 
 `cd web/target && cp geonetwork.war ../../../os-custom-geonetwork/docker && cd !$`
 
