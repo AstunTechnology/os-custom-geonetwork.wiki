@@ -1,8 +1,10 @@
+**The aim is to make this part of the container set up but for now it must be done manually**
+
 Get the container name for the kibana container by sshing onto the EC2 instance and running: 
 
 `docker ps -a | grep kibana`
 
-Go onto the docker container and create an indices directory:
+Go onto the docker container and create an indices directory (you will need to do the following every time the kibana container restarts):
 
 ```
 docker exec -i -t [kibana container] /bin/bash
