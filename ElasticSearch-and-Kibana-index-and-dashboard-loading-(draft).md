@@ -15,9 +15,9 @@ exit
 Change to the `os-custom-geonetwork/elasticsearch` directory and copy the json to the running kibana container:
 
 ```
-for f in *.json; do docker cp $f [kibana container]:/indices/$f
+for f in *.json; do docker cp $f [kibana container]:/usr/share/kibana/indices/$f
 cd ../kibana
-docker cp export.ndjson [kibana container]:/indices/export.ndjson
+docker cp export.ndjson [kibana container]:/usr/share/kibana/indices/export.ndjson
 ```
 Go back onto the kibana container and run the following commands to check the cluster health (yellow or green are OK, red is not) and then check whether the indices have already been loaded, and if not, load them:
 
