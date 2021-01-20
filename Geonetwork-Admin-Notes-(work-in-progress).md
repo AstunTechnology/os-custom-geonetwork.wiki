@@ -1,6 +1,6 @@
 ## Submitting Bugs
 
-* For general GeoNetwork issues or TO-DOs, submit them in this repository. Assign them to [@archaeogeek](https://github.com/archaeogeek) for a prompt response
+* For general GeoNetwork issues or TO-DOs, submit them in this repository. Templates have been created for bugs and feature requests, with appropriate default labels and auto-assigned to [@archaeogeek](https://github.com/archaeogeek). 
 * For issues relating to Gemini 2.3 submit them in https://github.com/AstunTechnology/iso19139.gemini23/issues. Assign them to [@archaeogeek](https://github.com/archaeogeek) for a prompt response
 
 ## User self-registration
