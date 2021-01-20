@@ -5,6 +5,8 @@ Prerequisites:
 * maven
 * a registry on ECR
 
+## Custom GeoNetwork
+
 Clone https://github.com/AstunTechnology/custom-geonetwork and check out the **os-310x** branch:
 
 `git clone https://github.com/AstunTechnology/custom-geonetwork.git && git checkout os-310x`
@@ -41,6 +43,10 @@ Tag image and push to ECR:
 docker tag os-geonetwork:v0 [accountID].dkr.ecr.eu-west-1.amazonaws.com
 docker push [accountID].dkr.ecr.eu-west-1.amazonaws.com/os-custom-geonetwork
 ```
+
+## Custom ElasticSearch
+
+TBD
 
 
 
