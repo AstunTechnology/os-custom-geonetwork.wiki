@@ -1,6 +1,6 @@
 ## Submitting Bugs
 
-* For general GeoNetwork issues or to-doss, submit them in this repository. Issue templates have been created for bugs (with varying degrees of severity), feature requests and documentation, with appropriate default labels. P1 Bugs are auto-assigned to [@archaeogeek](https://github.com/archaeogeek) but other issue types are not. Either leave them unassigned, or assign someone as you see fit.
+* For general GeoNetwork issues or to-dos, or documentation requests, submit them in this repository. Issue templates have been created for bugs (with varying degrees of severity), feature requests and documentation, with appropriate default labels. P1 Bugs are auto-assigned to [@archaeogeek](https://github.com/archaeogeek) but other issue types are not. Either leave them unassigned, or assign someone as you see fit.
 * For issues relating to Gemini 2.3 submit them in https://github.com/AstunTechnology/iso19139.gemini23/issues. These are auto-assigned to [@archaeogeek](https://github.com/archaeogeek).
 
 ## User self-registration
