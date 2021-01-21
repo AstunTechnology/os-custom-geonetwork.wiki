@@ -7,6 +7,8 @@ Prerequisites:
 
 ## Custom GeoNetwork
 
+**We're building GeoNetwork from a custom fork from the start as if we need to make any changes to the java code we can then build our own war file and docker image rather than using the default geonetwork one.**
+
 Clone https://github.com/AstunTechnology/custom-geonetwork and check out the **os-310x** branch:
 
 `git clone https://github.com/AstunTechnology/custom-geonetwork.git && git checkout os-310x`
