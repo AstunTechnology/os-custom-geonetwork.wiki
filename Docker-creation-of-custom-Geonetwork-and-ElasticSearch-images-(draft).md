@@ -48,7 +48,31 @@ docker push [accountID].dkr.ecr.eu-west-1.amazonaws.com/os-custom-geonetwork
 
 ## Custom ElasticSearch
 
-TBD
+**We're building a custom ElasticSearch container so we can pre-load it with the GeoNetwork indices (after checking whether they already exist)**
+
+In the current repository (eg `os-custom-geonetwork`) change to the `elasticsearch` directory.
+
+Build image and check it's present:
+
+```
+docker build --no-cache . -t os-elasticsearch:v0
+docker images -a
+```
+Get login details from AWS ECR and temporarily authenticate your local docker:
+
+`aws ecr get-login-password --region eu-west-1 | docker login --username AWS --password-stdin [accountID].dkr.ecr.eu-west-1.amazonaws.com`
+
+Create repository:
+
+`aws ecr create-repository --repository-name os-elasticsearch` 
+
+Tag image and push to ECR:
+
+```
+docker tag os-elasticsearch:v0 [accountID].dkr.ecr.eu-west-1.amazonaws.com
+docker push [accountID].dkr.ecr.eu-west-1.amazonaws.com/os-elasticsearch
+```
+
 
 
 
