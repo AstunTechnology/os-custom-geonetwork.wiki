@@ -27,3 +27,16 @@ See https://geonetwork-opensource.org/manuals/trunk/en/administrator-guide/manag
    * In-place conversion when editing a record (use the suggestions wizard on a Gemini 2.2 record)
 
 See https://github.com/AstunTechnology/iso19139.gemini23/wiki/Conversion-from-Gemini-2.2-to-2.3 for details
+
+## Configuring and customising the portal
+
+* The following changes are made via the admin console to customise the default geonetwork install (plus the Gemini 2.3 plugin):
+   * Rename catalogue
+   * Upload OS logo and fav-icon
+   * Enable INSPIRE
+   * Import Gemini 2.3 templates
+   * Add the INSPIRE service taxonomy: http://geonetwork-opensource.org/inspire-service-taxonomy
+   * Add the GEMET - INSPIRE themes: http://inspire.ec.europa.eu/theme
+   * Add the GEMET concept thesaurus: http://geonetwork-opensource.org/gemet
+   * 
+ 
