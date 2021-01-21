@@ -41,4 +41,6 @@ See https://github.com/AstunTechnology/iso19139.gemini23/wiki/Conversion-from-Ge
    * 
    * Disable footer
    * Disable map application
+   * Remove the language search bar in top toolbar
+
  
