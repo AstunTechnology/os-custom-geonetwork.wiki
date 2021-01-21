@@ -18,7 +18,7 @@ ecs-cli up --vpc [vpc-id] --capability-iam --region eu-west-2 --cluster docker-g
 After successful creation (the message "cluster creation succeeded") give it a few minutes and then create the docker containers:
 
 ```
-ecs-cli compose --file docker-compose-3.10-ecs-os.yml service up --cluster-config default --launch-type EC2 \
+ecs-cli compose --file docker-compose.yml --file docker-compose-3.10-ecs-os.yml service up --cluster-config default --launch-type EC2 \
 --target-group-arn [loadbalancerarn] \
 --container-name geonetwork --container-port 8080 --health-check-grace-period 1800
 ```
