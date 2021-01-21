@@ -39,4 +39,6 @@ See https://github.com/AstunTechnology/iso19139.gemini23/wiki/Conversion-from-Ge
    * Add the GEMET - INSPIRE themes: http://inspire.ec.europa.eu/theme
    * Add the GEMET concept thesaurus: http://geonetwork-opensource.org/gemet
    * 
+   * Disable footer
+   * Disable map application
  
