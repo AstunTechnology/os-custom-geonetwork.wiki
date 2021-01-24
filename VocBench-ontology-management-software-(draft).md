@@ -11,3 +11,7 @@ Initial impressions:
 * Following the test drive instructions at http://vocbench.uniroma2.it/doc/user/test_drive.jsf was relatively straightforward though the images of the interface don't match exactly so you have to use your imagination a bit!
 * The end result of following http://vocbench.uniroma2.it/doc/user/test_drive.jsf#creating_a_skos_project_for_managing_a_small_thesaurus was a copy of the FAO Land and Water vocabulary.
 * NEXT STEP: spin up GeoNetwork locally and try to access the registry from the admin console -> classification -> thesauri page
+
+Concerns:
+
+Does not use the same software as the rest of the stack (eg tomcat and postgresql)
