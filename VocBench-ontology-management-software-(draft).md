@@ -15,5 +15,5 @@ Initial impressions:
 Concerns:
 
 * Does not use the same software as the rest of the stack (eg tomcat and postgresql)
-* Unclear what URL to use in Geonetwork
+* Unclear what URL to use in Geonetwork, or if you have to export the ontology out and import it (see http://lig-coin.imag.fr/mica/doc/MICAUtils.html)
 * access-control-same-origin errors when trying to access from geonetwork (though that can be surmounted by putting it behind the nginx proxy)
