@@ -14,4 +14,6 @@ Initial impressions:
 
 Concerns:
 
-Does not use the same software as the rest of the stack (eg tomcat and postgresql)
+* Does not use the same software as the rest of the stack (eg tomcat and postgresql)
+* Unclear what URL to use in Geonetwork
+* access-control-same-origin errors when trying to access from geonetwork (though that can be surmounted by putting it behind the nginx proxy)
