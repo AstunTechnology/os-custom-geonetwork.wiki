@@ -9,6 +9,7 @@ The following changes were made via the admin console to further customise the p
 
 
 Other changes:
-   * Run harvester to bring in initial data records from WAF at https://www.ordnancesurvey.co.uk/xml/products/
+   * Enable editing of harvested records in settings
    * Create Public group for metadata records
    * Add new editors to Public group
+   * Run harvester to bring in initial data records from WAF at https://www.ordnancesurvey.co.uk/xml/products/ into Public group
