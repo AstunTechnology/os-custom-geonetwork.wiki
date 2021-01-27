@@ -6,10 +6,10 @@ The following changes were made via the admin console to further customise the p
    * Disable map application
    * Remove the language search bar in top toolbar
    * Delete the included demo metadata records
-
-
-Other changes:
    * Enable editing of harvested records in settings
    * Create Public group for metadata records
    * Add new editors to Public group
    * Run harvester to bring in initial data records from WAF at https://www.ordnancesurvey.co.uk/xml/products/ into Public group
+   * In Metadata & Templates / Validation, set the following: 
+     - Gemini 2.3 Schema V1.0 to 'required to be valid'
+     - Gemini 2.3 Supp v1.0 to 'Only report errors'
