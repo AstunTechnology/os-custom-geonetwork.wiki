@@ -10,6 +10,7 @@ The following changes were made via the admin console to further customise the p
    * Create Public group for metadata records
    * Add new editors to Public group
    * Run harvester to bring in initial data records from WAF at https://www.ordnancesurvey.co.uk/xml/products/ into Public group
-   * In Metadata & Templates / Validation, set the following: 
+   * In Metadata & Templates / Validation, set or confirm the following: 
      - Gemini 2.3 Schema V1.0 to 'required to be valid'
      - Gemini 2.3 Supp v1.0 to 'Only report errors'
+     - schematron-rules-ISOTS19139A1Const to 'required to be valid'
