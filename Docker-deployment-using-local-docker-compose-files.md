@@ -1,7 +1,5 @@
 **Use this approach to deploy when you have access to the machine you're trying to run the containers on**
 
-Note that it won't work right at this minute because the custom images are in a private ECR registry. To be sorted after discussion on best approach moving forward
-
 Prerequisites on the machine you're going to be launching the containers on:
 
 * Docker and docker-compose
