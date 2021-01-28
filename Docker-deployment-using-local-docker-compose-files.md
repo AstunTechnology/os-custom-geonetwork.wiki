@@ -4,7 +4,6 @@ Prerequisites on the machine you're going to be launching the containers on:
 
 * Docker and docker-compose
 * This repository
-* Authentication credentials for AWS ECR (at present)
 
 Change to the `docker` directory and make a copy of `.env-local.sample` as `env-local` and fill in the password you'd like to use for the geonetwork user in the database. 
 
