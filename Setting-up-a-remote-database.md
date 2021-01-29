@@ -2,10 +2,8 @@
 
 * A PostgreSQL host that you can connect to via port 5432 from the computer you're going to be installing the containers on
 * The credentials for the superuser (generally `postgres`)
-* Some method of running `psql` on the PostgreSQL host, either from your container host or your local pc
-* if running the containers via AWS ECS then use the following script to install psql on the host instance:
-
-`sudo amazon-linux-extras install postgresql12`
+* Some method of running `psql` on the PostgreSQL host, either from your container host or your local pc. Note that the version of `psql` needs to match the version of PostgreSQL on the server for all functionality to be available.
+* If running the containers via AWS ECS then use the following link to install psql (12) on the host instance: https://techviewleo.com/install-postgresql-12-on-amazon-linux/ 
 
 ## Initial docker prep
 
