@@ -2,7 +2,7 @@
 
 ## Workflow
 
-* [Build customised GeoNetwork locally](https://github.com/AstunTechnology/os-custom-geonetwork/wiki/Docker-creation-of-custom-Geonetwork-image-(draft))
+* [Build customised GeoNetwork locally](https://github.com/AstunTechnology/os-custom-geonetwork/wiki/Docker-creation-of-custom-Geonetwork-and-ElasticSearch-images-(draft))
 * Build customised geonetwork docker image
 * Push docker image to ECR
 * Create AWS EC2 cluster
