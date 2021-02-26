@@ -50,7 +50,7 @@ docker push [accountID].dkr.ecr.eu-west-1.amazonaws.com/os-custom-geonetwork
 
 **We're building a custom ElasticSearch container so we can pre-load it with the GeoNetwork indices (after checking whether they already exist)**
 
-In the current repository (eg `os-custom-geonetwork`) change to the `elasticsearch` directory.
+In the current repository (eg `os-custom-geonetwork`) change to the `docker/elasticsearch` directory.
 
 Build image and check it's present:
 
