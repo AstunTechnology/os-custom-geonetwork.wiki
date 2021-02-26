@@ -1,9 +1,8 @@
 Prerequisites:
 * Git
 * docker, docker-compose
-* account ID for authenticating with AWS ECR
 * maven
-* a registry on ECR
+* access to the public registry on ECR
 
 ## Custom GeoNetwork
 
@@ -33,17 +32,18 @@ docker images -a
 
 Get login details from AWS ECR and temporarily authenticate your local docker:
 
-`aws ecr get-login-password --region eu-west-1 | docker login --username AWS --password-stdin [accountID].dkr.ecr.eu-west-1.amazonaws.com`
+`aws ecr-public get-login-password --region us-east-1 | docker login --username AWS --password-stdin public.ecr.aws
+`
 
 Create repository:
 
-`aws ecr create-repository --repository-name os-custom-geonetwork` 
+`aws ecr-public create-repository --repository-name os-custom-geonetwork` 
 
 Tag image and push to ECR:
 
 ```
-docker tag os-geonetwork:v0 [accountID].dkr.ecr.eu-west-1.amazonaws.com
-docker push [accountID].dkr.ecr.eu-west-1.amazonaws.com/os-custom-geonetwork
+docker tag os-geonetwork:v0 public.ecr.aws/[registryid]/os-custom-geonetwork
+docker push public.ecr.aws/[registryid]/os-custom-geonetwork
 ```
 
 ## Custom ElasticSearch
@@ -64,13 +64,13 @@ Get login details from AWS ECR and temporarily authenticate your local docker:
 
 Create repository:
 
-`aws ecr create-repository --repository-name os-elasticsearch` 
+`aws ecr-public create-repository --repository-name os-elasticsearch` 
 
 Tag image and push to ECR:
 
 ```
-docker tag os-elasticsearch:v0 [accountID].dkr.ecr.eu-west-1.amazonaws.com
-docker push [accountID].dkr.ecr.eu-west-1.amazonaws.com/os-elasticsearch
+docker tag os-elasticsearch:v0 public.ecr.aws/[registryid]os-elasticsearch
+docker push public.ecr.aws/[registryid]/os-elasticsearch
 ```
 
 
