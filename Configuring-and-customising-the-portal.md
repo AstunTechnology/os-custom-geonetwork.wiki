@@ -35,6 +35,9 @@ The following changes are made via the admin console to customise the default ge
 * INSPIRE:
   * INSPIRE (checked)
   * INSPIRE search panel (checked)
+* Harvester:
+  * Allow editing on harvested records (checked)
+  * Disabled harvester protocols- filesystem
 * Metadata configuration:
   * Remove schema location for validation (checked)
 * Resource identifier prefix:
