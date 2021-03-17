@@ -11,7 +11,8 @@ Change to the `docker` directory and make a copy of `.env-local.sample` as `env-
 
 Run the following command:
 
-```docker-compose -f docker-compose.yml -f docker-compose-3.10-local-os.yml up -d
+```
+docker-compose -f docker-compose.yml -f docker-compose-3.10-local-os.yml up -d
 ```
 
 GeoNetwork will be available at http://localhost:81/geonetwork
