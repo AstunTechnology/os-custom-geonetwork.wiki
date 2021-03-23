@@ -38,3 +38,5 @@ docker-compose logs --follow
 
 
 GeoNetwork will be available at http://localhost:81/geonetwork
+
+**If running for the first time, be sure to set the host insecure port to 81 rather than 8080 in the admin console**
