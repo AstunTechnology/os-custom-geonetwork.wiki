@@ -28,7 +28,7 @@ Authenticate with AWS ECR (note use the below command **exactly** as it is):
 The following command will run docker in quiet mode, eg you won't see any logs or errors on the command line. To see logs etc, omit the `-d` parameter
 
 ```
-docker-compose -f docker-compose.yml -f docker-compose-3.10-local-os.yml up -d
+docker-compose -f docker-compose.yml -f up -d
 ```
 To see logs when running docker in quiet mode, run the following in a new command window:
 
