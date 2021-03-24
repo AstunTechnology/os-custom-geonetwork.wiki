@@ -22,3 +22,4 @@ The following changes were made via the admin console to further customise the p
    * Update CSS & Style, import json to customise styling:
       `{"gnTopicsBackgroundColor":"#FFFFFF","gnMenubarBackground":"#FFFFFF","gnSearchButtonBackgroundColor":"#FF3366","gnMenubarColorHover":"#453C90","gnMenubarBackgroundHover":"#FFFFFF","gnMenubarColorActive":"#453C90","gnMenubarBackgroundActive":"#FFFFFF","gnBottombarBackground":"#FFFFFF","gnBottombarColor":"#453C90","gnMenubarBorderColor":"#FFFFFF"}`
    * Add a sub-portal for NGD
+   * Add ip of OS vpn as Intranet in settings.
