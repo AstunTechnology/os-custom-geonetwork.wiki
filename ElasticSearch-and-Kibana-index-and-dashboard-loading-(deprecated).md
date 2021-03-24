@@ -1,3 +1,5 @@
+# This should no longer be needed
+
 **The aim is to make this part of the container set up but for now it must be done manually**
 
 Get the container name for the kibana container by sshing onto the EC2 instance and running: 
