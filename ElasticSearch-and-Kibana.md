@@ -1,4 +1,17 @@
-# This should no longer be needed
+GeoNetwork uses ElasticSearch for indexing, and Kibana for display of dashboards. 
+
+Indexing should happen automatically, but occasionally you may need to re-index. This can be done in Admin Console -> Tools -> (beta) Index in remote index. 
+
+Dashboards are available for the following and can be accessed at Admin Console -> Statistics and Status (then choose from the list on the left):
+* Content Statistics
+* Validation Statistics
+* Search Statistics
+
+Annoyingly, by default you can't use the really nice time filter that is available when editing a dashboard, but the "add filter" button should allow you to query by timestamp.
+
+There is a full admin interface for kibana, but by default it has no authentication in place. Until this is fixed, we're going for security by obscurity.
+
+# The info below is deprecated but kept for reference
 
 **The aim is to make this part of the container set up but for now it must be done manually**
 
