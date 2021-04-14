@@ -4,7 +4,7 @@ The following changes were made via the admin console to further customise the p
    * Import Gemini 2.3 templates
    * Disable footer
    * Disable map application
-   * Remove the language search bar in top toolbar
+   * Remove the language search bar in top toolbar (by deleting all languages except English)
    * Delete the included demo metadata records
    * Enable editing of harvested records in settings
    * Create Public group for metadata records
