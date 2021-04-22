@@ -39,7 +39,7 @@ Create repository:
 
 `aws ecr-public create-repository --repository-name os-custom-geonetwork` 
 
-Tag image and push to ECR:
+Tag image and push to ECR. You can see the `registryid` in the image reference in the docker file.
 
 ```
 docker tag os-geonetwork:v0 public.ecr.aws/[registryid]/os-custom-geonetwork
