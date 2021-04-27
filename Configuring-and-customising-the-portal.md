@@ -40,6 +40,11 @@ The following changes are made via the admin console to customise the default ge
   * Disabled harvester protocols- filesystem
 * Metadata configuration:
   * Remove schema location for validation (checked)
+* Security:
+  * Password Min. Length: 10
+  * Password Max. Length: 99
+  * Password restrictions (checked)
+  * Regex pattern for password enforcement: `^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?!.*(012|123|234|345|456|678|789|abc|bcd|cde|def|efg|ghi|hij|ijk|klm|lmn|mno|opq|pqr|qrs|rst|stu|tuv|uvw|vwx|wxy|xyz|qwe|wer|ert|rty|tyu|yui|uio|iop|asd|sdf|dfg|fgh|ghj|hjk|jkl|zxc|xcv|cvb|vbn|bnm))(?!.*([\w\d])\2{2,}).*$`
 * Resource identifier prefix:
   * Resource identifier prefix (https://osmetadata.astuntechnology.com/geonetwork/srv/resources)
 
