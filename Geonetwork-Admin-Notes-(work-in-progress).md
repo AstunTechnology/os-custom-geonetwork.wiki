@@ -10,8 +10,6 @@
 * They must fill in the Name, Surname, Email and requested profile at the very least and then click "Register"
 * An account is created immediately but as a Registered User only. An email is sent to the catalog administrator who then confirms the registration, sets the correct membership profile and group membership.
 
-**Note that for the next week or so, email addresses must be verified in AWS SES. Known addresses are already done, but please send any new ones to us to initiate the process**
-
 See https://geonetwork-opensource.org/manuals/trunk/en/administrator-guide/managing-users-and-groups/index.html for core documentation on users and groups
 
 ## Configuring CSW GetCapabilities response
