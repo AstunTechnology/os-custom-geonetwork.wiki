@@ -26,5 +26,9 @@ See https://geonetwork-opensource.org/manuals/trunk/en/administrator-guide/manag
 
 See https://github.com/AstunTechnology/iso19139.gemini23/wiki/Conversion-from-Gemini-2.2-to-2.3 for details
 
+## Upgrading or redeploying
+
+Now that credentials are encrypted in the database, it is necessary to ensure that you keep a copy of `data/config/encryptor/encryptor.properties` if you are redeploying or upgrading. If you don't, then you won't be able to decrypt existing entries in the database
+
 
  
