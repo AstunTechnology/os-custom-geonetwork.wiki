@@ -30,5 +30,7 @@ See https://github.com/AstunTechnology/iso19139.gemini23/wiki/Conversion-from-Ge
 
 Now that credentials are encrypted in the database, it is necessary to ensure that you keep a copy of `data/config/encryptor/encryptor.properties` if you are redeploying or upgrading. If you don't, then you won't be able to decrypt existing entries in the database
 
+## Identifying 'intranet'
 
+Set the IP address and mask in Admin settings, _but what to?_
  
