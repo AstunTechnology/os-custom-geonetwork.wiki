@@ -37,7 +37,7 @@ Get login details from AWS ECR and temporarily authenticate your local docker:
 
 Create repository:
 
-`aws ecr-public create-repository --repository-name os-custom-geonetwork` 
+`aws ecr-public create-repository --region us-east-1 --repository-name os-custom-geonetwork` 
 
 Tag image and push to ECR. You can see the `registryid` in the image reference in the docker file.
 
