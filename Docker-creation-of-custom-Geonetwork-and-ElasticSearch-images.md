@@ -60,7 +60,7 @@ docker images -a
 ```
 Get login details from AWS ECR and temporarily authenticate your local docker:
 
-`aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin public.ecr.aws`
+`aws ecr-public get-login-password --region us-east-1 | docker login --username AWS --password-stdin public.ecr.aws`
 
 Create repository:
 
@@ -69,7 +69,7 @@ Create repository:
 Tag image and push to ECR:
 
 ```
-docker tag os-elasticsearch:v0 public.ecr.aws/[registryid]os-elasticsearch
+docker tag os-elasticsearch:v0 public.ecr.aws/[registryid]/os-elasticsearch
 docker push public.ecr.aws/[registryid]/os-elasticsearch
 ```
 
