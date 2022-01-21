@@ -56,4 +56,7 @@ eg:
  * Click **Upload**
  * Check the thesaurus is available when adding keywords in a record
 
+## Note from Peter Parslow
+I have produced a three layer taxonomy in SKOS RDF, from an OS Excel file, with some manual manipulation of that file (similar to above - giving columns the necessary headings) and then the https://skos-play.sparna.fr/ conversion tool. The resulting SKOS loads fine into GeoNetwork as an additional thesaurus and is immediately available in the editor interface, including hierarchical browsing of the 'tree' of key words.
 
+(Adding the keyword as 'anchor' uses the URI for the SKOS concept, which would only be useful if we published the SKOS - or something - at that location)
