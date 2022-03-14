@@ -24,6 +24,8 @@ In the summaryType definition, each facet is represented as an item with the fol
 * sortOrder- sort in ascending or descending order
 * translator- how to convert URIs to text labels
 
+The order that the facets are displayed in, and the tab that they are displayed on, is dictated entirely by this file.
+
 ## Home Page changes
 
 After defining the facet that you wish to use as a "Browse by" option, then note the facet name, and label, as defined above.
@@ -90,3 +92,9 @@ The icons used for each value are defined in the section above with `gn-icon-{{f
 The end result is something like this in gn-icons.less, where `@fa-var-university` maps to icon `University` with uniCode `f19c`:
 
 `.gn-icon-AdministrativeAndStatisticalUnits:before {content: @fa-var-university }`
+
+## Adding an entirely new facet
+
+Before you can define an entirely new facet it must be added to the lucene index. This is done on a per-profile basis, and is defined in default.xsl. In general the iso19139-based profiles inherit the definition from iso19139 but additional terms can be added to the index definition for any profile.
+
+
