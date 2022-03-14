@@ -1,0 +1,92 @@
+# Overview
+
+The various filtering facets ("Browse by" and "Resource Type" on the home page, or the facets on the left-hand side of both the search and contribute tabs) are defined in config-summary.xml, with the actual values defined by what's in the lucene index. It is possible to change the order of the facets, which tab they appear on, and their display labels, quite easily. Adding new facets (such as the OS NGD) is a more complex process. Changing the actual values shown for each facet is also more complex as it involves changing how terms are indexed.
+
+## Basic changes
+
+**... to facet order, which tab they are displayed on, and their display labels**
+
+The basic definitions of facets are in config-summary.xml. They are defined in the facets section, and then added to either of the `summaryTypes` sections, where `details` equates to the search tab and `manager` to the contribute tab.
+
+A facet has three mandatory attributes:
+* Name- the unique name for this facet
+* indexKey- the name of the key in the lucene index to be used for the values
+* label- a key for a display label in en-custom.json
+
+There are a number of optional attributes:
+* localised- should this value be multi-lingual if the catalog is configured for it
+* classifier- if the facet is hierarchical (more later) what is the name of the classifier in config-spring-geonetwork.xml
+
+In the summaryType definition, each facet is represented as an item with the following attributes (only facet is mandatory):
+* facet- the name for the facet as defined in the facets section
+* max- the maximum number of values to show
+* sortBy- value for string or numValue for number
+* sortOrder- sort in ascending or descending order
+* translator- how to convert URIs to text labels
+
+## Home Page changes
+
+After defining the facet that you wish to use as a "Browse by" option, then note the facet name, and label, as defined above.
+
+Follow the example elements for ngdKeywords below to add an additional title radio button:
+
+```
+<h4>
+          <span data-translate="">browseBy</span>
+          <span
+            data-ng-show="(searchInfo.facet['inspireThemes'].length > 0 && searchInfo.facet['topicCats'].length > 0) || 
+            (searchInfo.facet['inspireThemes'].length > 0 && searchInfo.facet['ngdKeywords'].length > 0) || 
+            (searchInfo.facet['topicCats'].length > 0 && searchInfo.facet['ngdKeywords'].length > 0)">
+            <label data-ng-show="searchInfo.facet['inspireThemes'].length > 0">
+              <input type="radio" name="browse" value="inspire" data-ng-model="browse"/>
+              <span data-translate="">inspireThemes</span>
+            </label>
+            <label data-ng-show="searchInfo.facet['topicCats'].length > 0">
+              <input type="radio" name="browse" value="topics" data-ng-model="browse"/>
+              <span data-translate="">topicCats</span>
+            </label>
+            <label data-ng-show="searchInfo.facet['ngdKeywords'].length > 0">
+              <input type="radio" name="browse" value="ngdKeyword" data-ng-model="browse"/>
+              <span data-translate="">ngdKeywords</span>
+            </label>
+          </span>
+          <label
+            data-ng-show="searchInfo.facet['inspireThemes'].length > 0 && searchInfo.facet['topicCats'].length == 0 && searchInfo.facet['ngdKeywords'].length == 0"><span
+            data-translate="">inspireThemes</span></label>
+          <label
+            data-ng-show="searchInfo.facet['topicCats'].length > 0 && searchInfo.facet['inspireThemes'].length == 0 && searchInfo.facet['ngdKeywords'].length == 0"><span
+            data-translate="">topicCats</span></label>
+          <!-- extra browse by label for NGD theme" -->
+          <label
+            data-ng-show="searchInfo.facet['ngdKeywords'].length > 0 && searchInfo.facet['topicCats'].length == 0 && searchInfo.facet['inspireThemes'].length == 0"><span
+            data-translate="">ngdKeywords</span></label>  
+        </h4>
+```
+In the div with class row below, use the following example to add the span where the values will actually appear:
+
+```
+<span data-ng-repeat="(key, facet) in searchInfo.facet['ngdKeywords']"
+                data-ng-show="browse === 'ngdKeyword'"
+                class="col-xs-12 col-sm-6 col-md-4 chips-card">
+            <div class="badge-result badge-result-topic clearfix">
+              <a class="pull-left clearfix"
+                title="{{facet['@label']}}"
+                role="link"
+                data-ng-href="#/search?facet.q=ngdKeyword%2F{{facet['@name'] | encodeURIComponent | encodeURIComponent}}">
+                <span class="badge-icon badge-result-topic pull-left">
+                  <i class="fa fa-3x fa-table gn-icon gn-icon-{{facet['@label']}}"></i>
+                </span>
+                <span class="badge-text pull-left">
+                  <span class="gn-icon-label">{{facet['@label']}}</span>
+                </span>
+              </a>
+              <span class="badge pull-left">{{facet['@count']}}</span>
+            </div>
+          </span>
+```
+
+The icons used for each value are defined in the section above with `gn-icon-{{facet['@label']}}`. Therefore each facet value must be have a definition in gn-icons.less, with a variable that relates to an icon uniCode from fontawesome v4.4. To add a new icon, get its code from https://www.fontawesomecheatsheet.com/ (ensuring it's from v4.4 or earlier) and then find the correct variable from https://github.com/FortAwesome/Font-Awesome/blob/4.x/less/variables.less.
+
+The end result is something like this in gn-icons.less, where `@fa-var-university` maps to icon `University` with uniCode `f19c`:
+
+`.gn-icon-AdministrativeAndStatisticalUnits:before {content: @fa-var-university }`
