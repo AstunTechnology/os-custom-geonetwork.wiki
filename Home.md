@@ -7,3 +7,5 @@
 * [Deployment to ECS](https://github.com/AstunTechnology/os-custom-geonetwork/wiki/Docker-deployment-process-on-AWS-ECS)
 
 ## Troubleshooting
+
+* [AWS ECS Troubleshooting](https://github.com/AstunTechnology/os-custom-geonetwork/wiki/Docker-deployment-on-AWS-ECS-troubleshooting)
