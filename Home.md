@@ -9,3 +9,4 @@
 ## Troubleshooting
 
 * [AWS ECS Troubleshooting](https://github.com/AstunTechnology/os-custom-geonetwork/wiki/Docker-deployment-on-AWS-ECS-troubleshooting)
+* [Monitoring the life system](https://github.com/AstunTechnology/os-custom-geonetwork/wiki/Monitoring-GeoNetwork)
