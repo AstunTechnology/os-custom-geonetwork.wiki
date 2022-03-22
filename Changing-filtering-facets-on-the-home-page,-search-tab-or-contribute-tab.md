@@ -1,21 +1,23 @@
 # Overview
 
-The various filtering facets ("Browse by" and "Resource Type" on the home page, or the facets on the left-hand side of both the search and contribute tabs) are defined in config-summary.xml, with the actual values defined by what's in the lucene index. It is possible to change the order of the facets, which tab they appear on, and their display labels, quite easily. Adding new facets (such as the OS NGD) is a more complex process. Changing the actual values shown for each facet is also more complex as it involves changing how terms are indexed.
+The various filtering facets ("Browse by" and "Resource Type" on the home page, or the facets on the left-hand side of both the search and contribute tabs) are defined in [config-summary.xml](https://github.com/AstunTechnology/custom-geonetwork/blob/os-310x/web/src/main/webapp/WEB-INF/config-summary.xml), with the actual values defined by what's in the lucene index. It is possible to change the order of the facets, which tab they appear on, and their display labels, quite easily. Adding new facets (such as the OS NGD) is a more complex process. Changing the actual values shown for each facet is also more complex as it involves changing how terms are indexed.
+
+Note that in general any changes to the filtering facets, or homepage restyling will require clearing the JS and Formatter caches in Admin Console -> Tools. Changes to the index, such as adding a new term, will require reloading the index configuration and re-indexing, also in Admin Console -> Tools.
 
 ## Basic changes
 
 **... to facet order, which tab they are displayed on, and their display labels**
 
-The basic definitions of facets are in config-summary.xml. They are defined in the facets section, and then added to either of the `summaryTypes` sections, where `details` equates to the search tab and `manager` to the contribute tab.
+The basic definitions of facets are in [config-summary.xml](https://github.com/AstunTechnology/custom-geonetwork/blob/os-310x/web/src/main/webapp/WEB-INF/config-summary.xml). They are defined in the facets section, and then added to either of the `summaryTypes` sections, where `details` equates to the search tab and `manager` to the contribute tab.
 
 A facet has three mandatory attributes:
 * Name- the unique name for this facet
 * indexKey- the name of the key in the lucene index to be used for the values
-* label- a key for a display label in en-custom.json
+* label- a key for a display label in [en-custom.json](https://github.com/AstunTechnology/os-custom-geonetwork/blob/main/geonetwork/catalog/locales/en-custom.json)
 
 There are a number of optional attributes:
 * localised- should this value be multi-lingual if the catalog is configured for it
-* classifier- if the facet is hierarchical (more later) what is the name of the classifier in config-spring-geonetwork.xml
+* classifier- if the facet is hierarchical (more later) what is the name of the classifier in [config-spring-geonetwork.xml](https://github.com/AstunTechnology/custom-geonetwork/blob/os-310x/web/src/main/webResources/WEB-INF/config-spring-geonetwork.xml)
 
 In the summaryType definition, each facet is represented as an item with the following attributes (only facet is mandatory):
 * facet- the name for the facet as defined in the facets section
@@ -30,7 +32,7 @@ The order that the facets are displayed in, and the tab that they are displayed 
 
 After defining the facet that you wish to use as a "Browse by" option, then note the facet name, and label, as defined above.
 
-Follow the example elements for ngdKeywords below to add an additional title radio button:
+Follow the example elements for ngdKeywords below to add an additional title radio button to [home.html](https://github.com/AstunTechnology/custom-geonetwork/blob/os-310x/web-ui/src/main/resources/catalog/views/default/templates/home.html):
 
 ```
 <h4>
@@ -87,15 +89,15 @@ In the div with class row below, use the following example to add the span where
           </span>
 ```
 
-The icons used for each value are defined in the section above with `gn-icon-{{facet['@label']}}`. Therefore each facet value must be have a definition in gn-icons.less, with a variable that relates to an icon uniCode from fontawesome v4.4. To add a new icon, get its code from https://www.fontawesomecheatsheet.com/ (ensuring it's from v4.4 or earlier) and then find the correct variable from https://github.com/FortAwesome/Font-Awesome/blob/4.x/less/variables.less.
+The icons used for each value are defined in the section above with `gn-icon-{{facet['@label']}}`. Therefore each facet value must be have a definition in [gn-incons.less](https://github.com/AstunTechnology/custom-geonetwork/blob/os-310x/web-ui/src/main/resources/catalog/style/gn_icons.less), with a variable that relates to an icon uniCode from fontawesome v4.4. To add a new icon, get its code from https://www.fontawesomecheatsheet.com/ (ensuring it's from v4.4 or earlier) and then find the correct variable from https://github.com/FortAwesome/Font-Awesome/blob/4.x/less/variables.less.
 
-The end result is something like this in gn-icons.less, where `@fa-var-university` maps to icon `University` with uniCode `f19c`:
+The end result is something like this, where `@fa-var-university` maps to icon `University` with uniCode `f19c`:
 
 `.gn-icon-AdministrativeAndStatisticalUnits:before {content: @fa-var-university }`
 
 ## Adding an entirely new facet
 
-Before you can define an entirely new facet (compared to editing an existing one, as outlined above) it must be added to the lucene index. This is done on a per-profile basis, and is defined in index-fields/default.xsl. In general the iso19139-based profiles inherit the definition from iso19139 but additional terms can be added to the index definition for any profile, for example:
+Before you can define an entirely new facet (compared to editing an existing one, as outlined above) it must be added to the lucene index. This is done on a per-profile basis, and is defined in [index-fields/default.xsl](https://github.com/AstunTechnology/iso19139.gemini23/blob/3.10.x/src/main/plugin/iso19139.gemini23/index-fields/default.xsl). In general the iso19139-based profiles inherit the definition from iso19139 but additional terms can be added to the index definition for any profile, for example:
 
 ```
 <xsl:import href="../../iso19139/index-fields/default.xsl" />
@@ -111,7 +113,7 @@ Note the `normalize-space` function, which ensures that errant carriage-returns,
 
 The next step is to add a classifier, which determines how the thesaurus terms are displayed in the search facet. The various options are set out in https://github.com/geonetwork/core-geonetwork/wiki/201411HierarchicalFacetSupport.
 
-New classifiers must be added to config-spring-geonetwork.xml, and look like this:
+New classifiers must be added to [config-spring-geonetwork.xml](https://github.com/AstunTechnology/custom-geonetwork/blob/os-310x/web/src/main/webResources/WEB-INF/config-spring-geonetwork.xml), and look like this:
 
 ```
 <bean id="ngdKeywordClassifier"
