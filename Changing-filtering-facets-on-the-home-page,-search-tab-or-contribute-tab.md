@@ -95,6 +95,47 @@ The end result is something like this in gn-icons.less, where `@fa-var-universit
 
 ## Adding an entirely new facet
 
-Before you can define an entirely new facet it must be added to the lucene index. This is done on a per-profile basis, and is defined in default.xsl. In general the iso19139-based profiles inherit the definition from iso19139 but additional terms can be added to the index definition for any profile.
+Before you can define an entirely new facet (compared to editing an existing one, as outlined above) it must be added to the lucene index. This is done on a per-profile basis, and is defined in index-fields/default.xsl. In general the iso19139-based profiles inherit the definition from iso19139 but additional terms can be added to the index definition for any profile, for example:
+
+```
+<xsl:import href="../../iso19139/index-fields/default.xsl" />
+
+   <xsl:template mode="index"
+      match="gmd:MD_Keywords[gmd:thesaurusName/gmd:CI_Citation/
+                  gmd:title/gco:CharacterString='Ordnance Survey NGD vocabulary']/
+                  gmd:keyword[normalize-space(gco:CharacterString) != '']">
+      <Field name="ngdKeyword" string="{string(normalize-space(gco:CharacterString))}" store="true" index="true"/>
+  </xsl:template>
+```
+Note the `normalize-space` function, which ensures that errant carriage-returns, line-endings and spaces are not added to the index.
+
+The next step is to add a classifier, which determines how the thesaurus terms are displayed in the search facet. The various options are set out in https://github.com/geonetwork/core-geonetwork/wiki/201411HierarchicalFacetSupport.
+
+New classifiers must be added to config-spring-geonetwork.xml, and look like this:
+
+```
+<bean id="ngdKeywordClassifier"
+        class="org.fao.geonet.kernel.search.classifier.TermUri" lazy-init="true">
+    <constructor-arg name="finder" ref="ThesaurusManager"/>
+    <constructor-arg name="conceptScheme" value="http://os.uk/vocabularies/ngd"/>
+  </bean>
+```
+The facet can then be defined in config-summary.xml, as outlined above, like this:
+
+```
+<facet name="ngdKeyword" label="ngdKeywords"
+           indexKey="ngdKeyword"
+           classifier="ngdKeywordClassifier"/>
+```
+Then it can be added into either the search facet or the contribute facet like so:
+
+```
+<item facet="ngdKeyword"
+            translator="term:http://os.uk/vocabularies/ngd"/>
+```
+
+
+
+
 
 
