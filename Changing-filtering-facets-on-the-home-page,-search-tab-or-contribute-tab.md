@@ -28,6 +28,18 @@ In the summaryType definition, each facet is represented as an item with the fol
 
 The order that the facets are displayed in, and the tab that they are displayed on, is dictated entirely by this file.
 
+**Thesaurus updates**
+
+These can be done by deleting the old thesaurus in admin -> classification systems, and uploading a replacement. Since the thesaurus name is used in the Citation Identifier it's important that the new thesaurus has the same file name as the old one.
+
+Formatting considerations:
+
+* The `rdf:Description rdf:about` URI should not contain the # symbol
+* The `skos:prefLabel` should be human-readable as this is used as the display label in the GeoNetwork UI
+
+It may be necessary to re-index the catalog after a change.
+
+
 ## Home Page changes
 
 After defining the facet that you wish to use as a "Browse by" option, then note the facet name, and label, as defined above.
