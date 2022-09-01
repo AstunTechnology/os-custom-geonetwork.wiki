@@ -4,7 +4,7 @@ The various filtering facets ("Browse by" and "Resource Type" on the home page, 
 
 Note that in general any changes to the filtering facets, or homepage restyling will require clearing the JS and Formatter caches in Admin Console -> Tools. Changes to the index, such as adding a new term, will require reloading the index configuration and re-indexing, also in Admin Console -> Tools.
 
-If the change doesn't seem to "take", eg you see URIs rather than term labels in the facet or the homepage, then GeoNetwork needs to be restarted.
+**If the change doesn't seem to "take", eg you see URIs rather than term labels in the facet or the homepage, then GeoNetwork needs to be restarted.**
 
 ## Basic changes
 
