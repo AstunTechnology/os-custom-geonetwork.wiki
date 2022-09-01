@@ -148,6 +148,11 @@ Then it can be added into either the search facet or the contribute facet like s
             translator="term:http://os.uk/vocabularies/ngd"/>
 ```
 
+## Some useful reference pages
+
+* https://github.com/metadata101/iso19139.rndt/issues/29
+* https://github.com/geonetwork/core-geonetwork/wiki/201411HierarchicalFacetSupport
+
 
 
 
