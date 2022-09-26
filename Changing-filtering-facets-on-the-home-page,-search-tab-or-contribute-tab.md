@@ -123,7 +123,9 @@ Before you can define an entirely new facet (compared to editing an existing one
       <Field name="ngdKeyword" string="{string(normalize-space(gco:CharacterString))}" store="true" index="true"/>
   </xsl:template>
 ```
-Note the `normalize-space` function, which ensures that errant carriage-returns, line-endings and spaces are not added to the index.
+Note the `normalize-space` function, which ensures that errant carriage-returns, line-endings and spaces are not added to the index. 
+
+**Note also that the title of your Thesaurus, as entered in records, MUST match the title above or the record will not be added to the index.**
 
 The next step is to add a classifier, which determines how the thesaurus terms are displayed in the search facet. The various options are set out in https://github.com/geonetwork/core-geonetwork/wiki/201411HierarchicalFacetSupport.
 
