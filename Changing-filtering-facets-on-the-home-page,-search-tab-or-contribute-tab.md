@@ -103,11 +103,13 @@ In the div with class row below, use the following example to add the span where
           </span>
 ```
 
-The icons used for each value are defined in the section above with `gn-icon-{{facet['@label']}}`. Therefore each facet value must be have a definition in [gn-incons.less](https://github.com/AstunTechnology/custom-geonetwork/blob/os-310x/web-ui/src/main/resources/catalog/style/gn_icons.less), with a variable that relates to an icon uniCode from fontawesome v4.4. To add a new icon, get its code from https://www.fontawesomecheatsheet.com/ (ensuring it's from v4.4 or earlier) and then find the correct variable from https://github.com/FortAwesome/Font-Awesome/blob/4.x/less/variables.less.
+The icons used for each value are defined in the section above with `gn-icon-{{facet['@label']}}`. Therefore each facet value must be have a definition in [gn-icons.less](https://github.com/AstunTechnology/custom-geonetwork/blob/os-310x/web-ui/src/main/resources/catalog/style/gn_icons.less), with a variable that relates to an icon uniCode from fontawesome v4.4. To add a new icon, get its code from https://www.fontawesomecheatsheet.com/ (ensuring it's from v4.4 or earlier) and then find the correct variable from https://github.com/FortAwesome/Font-Awesome/blob/4.x/less/variables.less.
 
 The end result is something like this, where `@fa-var-university` maps to icon `University` with uniCode `f19c`:
 
 `.gn-icon-AdministrativeAndStatisticalUnits:before {content: @fa-var-university }`
+
+To match INSPIRE theme colours, [here is the reference css](https://github.com/AstunTechnology/custom-geonetwork/blob/os-310x/web-ui/src/main/resources/catalog/style/inspire/iti.css)
 
 ## Adding an entirely new facet
 
