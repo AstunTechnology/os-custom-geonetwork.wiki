@@ -44,13 +44,12 @@ The following changes are made via the admin console to customise the default ge
   * Password Min. Length: 10
   * Password Max. Length: 99
   * Password restrictions (checked)
-  * Regex pattern for password enforcement: `^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?!.*(012|123|234|345|456|678|789|abc|bcd|cde|def|efg|ghi|hij|ijk|klm|lmn|mno|opq|pqr|qrs|rst|stu|tuv|uvw|vwx|wxy|xyz|qwe|wer|ert|rty|tyu|yui|uio|iop|asd|sdf|dfg|fgh|ghj|hjk|jkl|zxc|xcv|cvb|vbn|bnm))(?!.*([\w\d])\2{2,}).*$`
 * Resource identifier prefix:
   * Resource identifier prefix (https://osmetadata.astuntechnology.com/geonetwork/srv/resources)
 
 ## Logos
 
-* Navigate to admin console/settings and choose Logo from the list on the left
+* Navigate to Admin console > Settings and choose Logo from the list on the left
 * Click "Choose or drop images here" and upload https://github.com/AstunTechnology/os-custom-geonetwork/blob/main/images/logo.png
 * Repeat for https://github.com/AstunTechnology/os-custom-geonetwork/blob/main/images/OS-favicon.jpg
 * For the main OS logo, select the "use it for the node" icon (first on the left in the group of three)
@@ -61,5 +60,5 @@ The following changes are made via the admin console to customise the default ge
 * By default the following thesauri should be loaded when as part of the deployment:
   * INSPIRE service taxonomy: http://geonetwork-opensource.org/inspire-service-taxonomy
   * GEMET - INSPIRE themes: http://inspire.ec.europa.eu/theme
-  * GEMET concept thesaurus: http://geonetwork-opensource.org/gemet
+  * GEMET Concept thesaurus (versions 2.4 and 4.2.3): http://geonetwork-opensource.org/gemet
 * To add new thesauri to the deployment, add them to the appropriate folder in https://github.com/AstunTechnology/os-custom-geonetwork/tree/main/thesauri/external/thesauri (eg if the type is **Theme** add them to the `theme` folder, otherwise create new folders for types from the code list
