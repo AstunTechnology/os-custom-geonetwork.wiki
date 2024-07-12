@@ -77,7 +77,7 @@ docker tag os-elasticsearch:v0 public.ecr.aws/[registryid]/os-elasticsearch
 docker push public.ecr.aws/[registryid]/os-elasticsearch
 ```
 
-# Editing Docker deployment on AWS ECS troubleshooting
+# Docker deployment on AWS ECS troubleshooting
 
 Prerequisites:
 * security key for ssh
