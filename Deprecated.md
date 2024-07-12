@@ -83,7 +83,7 @@ Prerequisites:
 * security key for ssh
 * jq
 
-# Problems with cluster creation
+## Problems with cluster creation
 
 Get the IP address of the EC2 instance and ssh onto it:
 
@@ -91,7 +91,7 @@ Get the IP address of the EC2 instance and ssh onto it:
 
 Check the output of `/var/log/cloud-init-output.log`
 
-# Hitting dockerhub limits
+## Hitting dockerhub limits
 
 If you run `ecs-cli ps` and see messages about hitting dockerhub limits:
 
