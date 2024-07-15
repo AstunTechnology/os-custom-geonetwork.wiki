@@ -159,8 +159,6 @@ If you run `ecs-cli ps` and see messages about hitting dockerhub limits:
 
 There is a full admin interface for Kibana, but by default, it has no authentication in place. Until this is fixed, we're going for security by obscurity.
 
-# The info below is deprecated but kept for reference
-
 **The aim is to make this part of the container set up but for now it must be done manually**
 
 Get the container name for the kibana container by sshing onto the EC2 instance and running: 
